@@ -229,7 +229,7 @@ const INCIDENT_DETAILS: Record<string, Partial<IncidentDoc>> = {
     data_categories: "Passport numbers and scans, names, dates of birth",
     people_affected_is_estimate: 1,
     likely_consequences: "Identity fraud using passport details.",
-    containment: "Laptop account disabled; ERPNext and email passwords changed for the user; police complaint filed.",
+    containment: "Laptop account disabled; ERP and email passwords changed for the user; police complaint filed.",
     root_cause: "Passport scans were copied to the laptop instead of staying on the site as private files.",
     safety_advice: "Watch for messages asking for passport or visa details. We will never ask for them by WhatsApp.",
     timeline: [

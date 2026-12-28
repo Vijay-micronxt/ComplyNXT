@@ -35,7 +35,7 @@ export function SystemView() {
     <>
       {back}
       <Title
-        id="System outside ERPNext"
+        id="System outside your ERP"
         title={s.name}
         sub={s.system_type}
         badges={

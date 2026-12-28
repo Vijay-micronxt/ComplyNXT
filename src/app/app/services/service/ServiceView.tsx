@@ -93,7 +93,7 @@ export function ServiceView() {
           <p className="px-1 text-xs text-ink-500">
             Systems this service runs are listed under{" "}
             <Link href="/app/services/" className="text-brand-600 hover:underline">
-              Systems outside ERPNext
+              Systems outside your ERP
             </Link>
             .
           </p>

@@ -18,7 +18,7 @@ export function LoginPanel() {
     <div className="card w-full max-w-md p-8">
       <h1 className="text-2xl font-bold tracking-tight">Log in</h1>
       <p className="mt-2 text-sm text-ink-700">
-        ComplyNXT signs you in through your company&apos;s ERPNext. You&apos;ll enter your usual ERPNext email and password there, then come
+        ComplyNXT signs you in through your company&apos;s ERP. You&apos;ll enter your usual ERP email and password there, then come
         straight back.
       </p>
       {error && <div className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-bad">{error}</div>}
@@ -29,7 +29,7 @@ export function LoginPanel() {
         </>
       ) : (
         <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-ink-700">
-          <div className="font-semibold text-warn">Not connected to an ERPNext site yet</div>
+          <div className="font-semibold text-warn">Not connected to an ERP site yet</div>
           This copy of ComplyNXT has no site set up. Whoever hosts it sets <code>NEXT_PUBLIC_ERPNEXT_URL</code> and{" "}
           <code>NEXT_PUBLIC_OAUTH_CLIENT_ID</code> (see the README). You can still explore the demo.
         </div>

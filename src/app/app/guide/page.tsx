@@ -50,7 +50,7 @@ export default function GuidePage() {
                   </p>
                   {href && (
                     <a href={href} target="_blank" rel="noreferrer" className="btn-primary">
-                      Do this in ERPNext ↗
+                      Do this in your ERP ↗
                     </a>
                   )}
                 </div>

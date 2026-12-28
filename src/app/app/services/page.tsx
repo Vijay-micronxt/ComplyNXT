@@ -62,7 +62,7 @@ export default function Services() {
         </p>
       )}
 
-      <h2 className="mb-3 mt-8 font-semibold">Systems outside ERPNext</h2>
+      <h2 className="mb-3 mt-8 font-semibold">Systems outside your ERP</h2>
       <p className="-mt-2 mb-3 text-sm text-ink-500">CCTV, biometric devices, GPS, learning platforms and shared files: ComplyNXT can&apos;t read them, so each gets a yearly checklist.</p>
       <Table
         head={["System", "Type", "Personal data held", "Kept for", "Last review"]}

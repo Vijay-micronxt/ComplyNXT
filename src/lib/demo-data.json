@@ -613,7 +613,7 @@
     "List",
     "DPDP Outside System"
    ],
-   "title": "List the systems outside ERPNext",
+   "title": "List the systems outside your ERP",
    "why": "CCTV, biometric attendance, bus GPS, learning platforms, online stores and spreadsheets hold personal data too, and the app can't read them.",
    "how": "Add each one in DPDP Outside System, answer its checklist and click Mark reviewed. Do it again every year.",
    "done": false
@@ -691,7 +691,7 @@
    ],
    "title": "Fix the most serious gaps",
    "why": "Critical gaps are the ones most likely to lead to a data leak.",
-   "how": "On the dashboard, start with Fix these first. Apply Safe Fixes changes the settings the app can change; ask your ERPNext partner for the rest. Then run the check-up again.",
+   "how": "On the dashboard, start with Fix these first. Apply Safe Fixes changes the settings the app can change; ask your ERP partner for the rest. Then run the check-up again.",
    "done": false
   },
   {

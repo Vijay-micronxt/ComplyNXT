@@ -44,7 +44,10 @@ Follow [ERPNEXT_SETUP.md](ERPNEXT_SETUP.md) with these values:
   ```
 
 ComplyNXT sends the address of the page it is opened on, so every address people use must be in
-both lists. *"Mismatching redirect URI"* on login means the address isn't in Redirect URIs exactly.
+both lists.
+Amplify may add a `www.` version of the custom domain and send visitors there: either list
+`https://www.complynxt.storenxt.in` in both places too, or remove the `www` subdomain (or make it
+redirect to the address without `www`) under Hosting > Custom domains. *"Mismatching redirect URI"* on login means the address isn't in Redirect URIs exactly.
 
 ## 3. Own domain (later)
 

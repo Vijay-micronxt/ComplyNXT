@@ -36,7 +36,7 @@ function errorMessage(data: { _server_messages?: string; exception?: string; mes
     // fall through
   }
   if (data?.exception) return data.exception.split(":").slice(1).join(":").trim() || data.exception;
-  if (status === 403) return "Your ERPNext user can't see DPDP data. Ask for the DPDP Owner or DPDP Auditor role.";
+  if (status === 403) return "Your ERP user can't see DPDP data. Ask for the DPDP Owner or DPDP Auditor role.";
   return `The site answered ${status}.`;
 }
 

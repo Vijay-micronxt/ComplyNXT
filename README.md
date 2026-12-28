@@ -35,7 +35,7 @@ Browser ──(OAuth 2 + PKCE)──▶ ERPNext site: frappe.integrations.oauth2
 ```bash
 npm install
 cp .env.example .env.local   # set the site URL and OAuth client ID
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3000 (callback: http://localhost:3000/auth/callback/)
 ```
 
 Without `.env.local` the landing page and demo still work; the login page says the site isn't set up.
@@ -52,10 +52,12 @@ See [docs/ERPNEXT_SETUP.md](docs/ERPNEXT_SETUP.md): an OAuth Client, `allow_cors
 
 ## Host it
 
-`npm run build` produces a static site, so any Node or static host works (AWS Amplify, Vercel,
-Netlify, or `npm start` behind nginx). Set the `NEXT_PUBLIC_*` variables in the host's build
-settings: they are read at build time, so rebuild after changing them. One build serves one ERPNext
-site.
+`npm run build` writes a static site to `out/` (`output: "export"` in `next.config.ts`), so any static
+host serves it. It runs on AWS Amplify: `amplify.yml` is the build, `customHttp.yml` the security
+headers. Steps in [docs/HOSTING.md](docs/HOSTING.md).
+
+The `NEXT_PUBLIC_*` variables are read at build time, so redeploy after changing them. One build
+serves one ERPNext site.
 
 ## To do
 

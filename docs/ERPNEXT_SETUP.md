@@ -9,8 +9,8 @@ In the desk: **OAuth Client > New**
 | Field | Value |
 | --- | --- |
 | App Name | ComplyNXT |
-| Redirect URIs | `https://<your ComplyNXT host>/auth/callback` (add `http://localhost:3000/auth/callback` for development, one per line) |
-| Default Redirect URI | `https://<your ComplyNXT host>/auth/callback` |
+| Redirect URIs | `https://<your ComplyNXT host>/auth/callback/`. For more than one, separate them with a **space**, not a new line (Frappe splits on spaces), e.g. `https://main.d3p30xxnix9xl9.amplifyapp.com/auth/callback/ http://localhost:3000/auth/callback/` |
+| Default Redirect URI | `https://<your ComplyNXT host>/auth/callback/` |
 | Grant Type | Authorization Code |
 | Response Type | Code |
 | Scopes | `all openid` |
@@ -44,7 +44,7 @@ Anyone else can log in, but the site refuses the data and ComplyNXT says which r
 
 Open ComplyNXT, click **Login with ComplyNXT**, log in on the ERPNext page, and you should land on the
 Overview. If you see "The site refused the sign-in", check that the redirect URI matches exactly
-(scheme, host, port and path). If the overview says it couldn't load, check `allow_cors`.
+(scheme, host, port and path, including the `/` at the end). If the overview says it couldn't load, check `allow_cors`.
 
 ## What ComplyNXT calls
 

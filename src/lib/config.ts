@@ -10,7 +10,7 @@ export const config = {
 export const isConfigured = () => Boolean(config.erpnextUrl && config.clientId);
 
 export function redirectUri(): string {
-  return `${window.location.origin}/auth/callback`;
+  return `${window.location.origin}/auth/callback/`;
 }
 
 /** A desk link on the ERPNext site, from a route like ["List", "DPDP Processor"] or "/app/student". */

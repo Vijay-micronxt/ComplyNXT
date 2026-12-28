@@ -22,7 +22,7 @@ export function LoginButton({ className = "btn-primary", label = "Login with Com
       <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor" aria-hidden>
         <path d="M10 1.5 3.5 4v5.3c0 4 2.7 7.4 6.5 8.7 3.8-1.3 6.5-4.7 6.5-8.7V4L10 1.5Z" />
       </svg>
-      {busy ? "Opening your ERPNext…" : label}
+      {busy ? "Opening your ERP…" : label}
     </button>
   );
 }

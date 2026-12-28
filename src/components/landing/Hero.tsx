@@ -82,9 +82,9 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_80%_-10%,#d7e7fa_0%,transparent_60%)]" />
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-16 lg:grid-cols-2 lg:pt-24">
         <div className="rise">
-          <span className="eyebrow">For businesses in India running ERPNext</span>
+          <span className="eyebrow">For businesses in India running their own ERP</span>
           <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl">
-            Get your ERPNext ready for the <span className="text-brand-500">DPDP Act</span>, one clear step at a time.
+            Get your ERP ready for the <span className="text-brand-500">DPDP Act</span>, one clear step at a time.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink-700">
             ComplyNXT checks how your site handles personal data, shows what to fix first, and keeps the records the law asks for: consent,
@@ -95,7 +95,7 @@ export function Hero() {
             <DemoButton className="btn-ghost px-5 py-3 text-base" />
           </div>
           <ul className="mt-8 grid gap-2 text-sm text-ink-700 sm:grid-cols-2">
-            {["Runs inside your own ERPNext", "Personal data never leaves your site", "Plain-language steps, in English and Hindi", "Works with ERPNext v14 and v15"].map((t) => (
+            {["Runs inside your own ERP", "Personal data never leaves your site", "Plain-language steps, in English and Hindi", "Works with ERPNext v14 and v15"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-50 text-[11px] text-brand-600">✓</span>
                 {t}

@@ -44,7 +44,7 @@ export function ReadinessCheck() {
             anywhere.
           </p>
           <p className="mt-4 text-sm text-ink-500">
-            Once installed, ComplyNXT runs 46 checks on your actual ERPNext set-up, so the real picture is far more precise than this quick quiz.
+            Once installed, ComplyNXT runs 46 checks on your actual ERP set-up, so the real picture is far more precise than this quick quiz.
           </p>
         </div>
 

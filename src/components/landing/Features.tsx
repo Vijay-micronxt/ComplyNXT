@@ -32,7 +32,7 @@ const FEATURES: F[] = [
   {
     key: "map",
     name: "Data map",
-    title: "Know where personal data lives in your ERPNext",
+    title: "Know where personal data lives in your ERP",
     text: "ComplyNXT scans every DocType and custom field for names, phones, IDs, bank and health details, and asks you to confirm each one. The result is the inventory the law expects you to keep.",
     points: ["Finds custom fields and custom apps too", "Flags Aadhaar, PAN, passport and bank fields", "Shows which roles can read each one"],
     preview: (

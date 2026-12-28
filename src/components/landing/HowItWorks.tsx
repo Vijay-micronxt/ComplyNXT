@@ -1,5 +1,5 @@
 const STEPS = [
-  ["Install on your ERPNext", "Your partner adds the ComplyNXT app to your site. It runs inside your own ERPNext, so personal data stays where it already is."],
+  ["Install on your ERP", "Your partner adds the ComplyNXT app to your site. It runs inside your own ERP, so personal data stays where it already is."],
   ["Run the first check-up", "In minutes you get a score, the gaps that matter most, and plain steps to close each one. A guide walks you through the rest."],
   ["Keep it up, month by month", "Requests, consent, breaches and reviews are tracked as they happen. A monthly summary tells the owner what changed."],
 ];
@@ -26,8 +26,8 @@ export function HowItWorks() {
         </ol>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {[
-            ["Your data stays home", "The check-up and all registers run on your ERPNext. This web app only shows what your site sends to your browser."],
-            ["Sign in with your ERPNext", "You log in through your own site. Only users with a DPDP role on that site see anything."],
+            ["Your data stays home", "The check-up and all registers run on your ERP. This web app only shows what your site sends to your browser."],
+            ["Sign in with your ERP", "You log in through your own site. Only users with a DPDP role on that site see anything."],
             ["Honest by design", "ComplyNXT shows where you stand and what to do. It does not certify compliance or replace a lawyer."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-xl border border-dashed border-brand-200 bg-white p-5">

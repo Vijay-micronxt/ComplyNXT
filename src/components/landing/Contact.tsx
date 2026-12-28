@@ -8,9 +8,9 @@ export function Contact() {
       <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-brand-700 px-6 py-14 text-white sm:px-12">
         <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight">See where your ERPNext stands on DPDP</h2>
+            <h2 className="text-3xl font-bold tracking-tight">See where your ERP stands on DPDP</h2>
             <p className="mt-3 max-w-xl text-brand-100">
-              Already have ComplyNXT on your site? Log in with your ERPNext user. New to it? Explore the demo, or talk to your ERPNext partner about
+              Already have ComplyNXT on your site? Log in with your ERP user. New to it? Explore the demo, or talk to your ERP partner about
               adding it.
             </p>
           </div>

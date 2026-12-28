@@ -94,6 +94,32 @@ export type RightsRequest = {
   source?: string;
 };
 
+export type RightsRequestDoc = RightsRequest & {
+  contact?: string;
+  contact_kind?: string;
+  assigned_to?: string;
+  details?: string;
+  child_name?: string;
+  child_doctype?: string;
+  child_record?: string;
+  parent_on_file?: number;
+  relation_note?: string;
+  nominee_name?: string;
+  nominee_contact?: string;
+  nominee_relation?: string;
+  verified?: number;
+  verification_method?: string;
+  verified_by?: string;
+  verified_on?: string;
+  records_found?: number;
+  other_systems_checked?: number;
+  other_systems_note?: string;
+  response?: string;
+  closed_by?: string;
+};
+
+export type FoundRecord = { doctype: string; name: string; matched_on?: string; via?: string | null };
+
 export type Incident = {
   name: string;
   title: string;

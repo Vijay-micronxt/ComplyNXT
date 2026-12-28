@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { api } from "@/lib/api";
-import { deskUrl } from "@/lib/config";
-import { useData, useSession } from "@/components/app/session";
+import { useData } from "@/components/app/session";
 import { ErrorBox, Loading, PageHead } from "@/components/app/Shell";
 import { Table } from "@/components/app/Table";
 import { Pill, Stat, fmtDate } from "@/components/ui/bits";
@@ -16,13 +16,11 @@ function due(dueDate?: string, status?: string) {
 }
 
 export default function Requests() {
-  const { mode } = useSession();
   const dash = useData(api.dashboard);
   const { data, error, loading, reload } = useData(api.requests);
   if (loading || dash.loading) return <Loading />;
   if (error) return <ErrorBox error={error} retry={reload} />;
   const s = dash.data?.requests;
-  const link = (name: string) => (mode === "live" ? deskUrl(["Form", "DPDP Rights Request", name]) : null);
 
   return (
     <>
@@ -39,15 +37,10 @@ export default function Requests() {
         head={["Request", "Type", "From", "Received", "Status", "Due"]}
         empty="No requests yet."
         rows={(data || []).map((r) => {
-          const href = link(r.name);
           return [
-            href ? (
-              <a href={href} target="_blank" rel="noreferrer" className="font-medium text-brand-600 hover:underline">
-                {r.name}
-              </a>
-            ) : (
-              <span className="font-medium">{r.name}</span>
-            ),
+            <Link key="n" href={{ pathname: "/app/requests/view/", query: { name: r.name } }} className="font-medium text-brand-600 hover:underline">
+              {r.name}
+            </Link>,
             <span key="t">
               {r.request_type}
               {r.for_child ? <span className="ml-1 text-xs text-ink-500">(for a child)</span> : null}

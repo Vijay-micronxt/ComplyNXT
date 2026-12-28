@@ -4,7 +4,7 @@
 import { config } from "./config";
 import { getMode, getToken, refreshToken } from "./auth";
 import * as demo from "./demo";
-import type { AuditResult, Dashboard, Guide, Incident, OutsideSystem, Processor, Purpose, RightsRequest } from "./types";
+import type { AuditResult, Dashboard, FoundRecord, Guide, Incident, OutsideSystem, Processor, Purpose, RightsRequest, RightsRequestDoc } from "./types";
 
 export class ApiError extends Error {
   constructor(message: string, public status: number) {
@@ -73,6 +73,11 @@ export const api = {
     isDemo()
       ? demo.later(demo.requests)
       : list("DPDP Rights Request", ["name", "request_type", "status", "requester_name", "received_on", "due_date", "closed_on", "on_time", "for_child", "source"], "received_on desc"),
+  request: (name: string): Promise<RightsRequestDoc> =>
+    isDemo() ? demo.later(null).then(() => demo.requestDoc(name)) : call<RightsRequestDoc>("frappe.client.get", { params: { doctype: "DPDP Rights Request", name } }),
+  /** Where the person's data was found. Only DPDP Owner and System Manager may look this up. */
+  requestRecords: (name: string): Promise<FoundRecord[]> =>
+    isDemo() ? demo.later(null).then(() => demo.requestRecords(name)) : call<FoundRecord[]>("mxt_compliance.dpdp.rights.get_records", { params: { name } }),
   incidents: (): Promise<Incident[]> =>
     isDemo()
       ? demo.later(demo.incidents)

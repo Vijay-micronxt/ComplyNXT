@@ -1,0 +1,127 @@
+// Shapes returned by the mxt_compliance app on the ERPNext site.
+
+export type Severity = "Critical" | "High" | "Medium" | "Low";
+export type CheckStatus = "Pass" | "Fail" | "Warning" | "Manual" | "N/A";
+
+export type AuditSummary = {
+  name: string;
+  audited_on: string;
+  audited_by: string;
+  overall_status: string;
+  score: number;
+  passed: number;
+  failed: number;
+  warnings: number;
+  manual_pending: number;
+  not_applicable: number;
+  critical_failures: number;
+};
+
+export type Action = {
+  check_id: string;
+  title: string;
+  status: CheckStatus;
+  severity: Severity;
+  category: string;
+  task_ref?: string;
+  finding: string;
+  fix: string;
+  auto_fixable: number;
+};
+
+export type Governance = {
+  key: string;
+  check_id: string;
+  title: string;
+  severity: Severity;
+  state: string;
+  confirmed_on: string | null;
+  review_due: string | null;
+  reference: string | null;
+};
+
+export type Dashboard = {
+  has_audit: boolean;
+  can_run: boolean;
+  can_fix: boolean;
+  governance: Governance[];
+  consent: { purpose: string; granted: number; withdrawn: number; rate: number | null }[];
+  requests: { open: number; overdue: number; due_soon: number; closed_year: number; on_time_rate: number | null; by_type: { request_type: string; n: number }[] };
+  incidents: { open: { name: string; title: string; status: string; board_report_due?: string }[]; reported_year: number; reported_late_year: number; logged_year: number } | null;
+  guide: { done: number; total: number } | null;
+  business: { business_type: string; label: string; confirmed: boolean; points: { text: string; url: string }[] } | null;
+  processors: { active: number; missing: string[]; expired: string[]; expiring: string[]; abroad: number; unlisted: number } | null;
+  outside: { total: number; reviewed: number; due_soon: string[]; overdue: string[]; gaps: number } | null;
+  starter_pack: { pack: string; records: number } | null;
+  disclaimer: string;
+  latest?: AuditSummary;
+  previous?: AuditSummary | null;
+  score_change?: number | null;
+  days_since_audit?: number;
+  trend?: { name: string; date: string; score: number }[];
+  categories?: { category: string; open: number; total: number; score: number }[];
+  open_by_severity?: Partial<Record<Severity, number>>;
+  top_actions?: Action[];
+  changes?: { new_failures: Action[]; fixed: Action[] };
+};
+
+export type GuideStep = { key: string; topic?: string; route?: string[] | string; done: boolean; title: string; why: string; how: string };
+export type Guide = { steps: GuideStep[]; done: number; topics: { key: string; title: string; html: string; recommended?: boolean }[] };
+
+export type AuditResult = {
+  check_id: string;
+  title: string;
+  status: CheckStatus;
+  severity: Severity;
+  category: string;
+  finding: string;
+  expected?: string;
+  fix: string;
+  reference?: string;
+  auto_fixable?: number;
+};
+
+export type RightsRequest = {
+  name: string;
+  request_type: string;
+  status: string;
+  requester_name?: string;
+  received_on: string;
+  due_date?: string;
+  closed_on?: string;
+  on_time?: number;
+  for_child?: number;
+  source?: string;
+};
+
+export type Incident = {
+  name: string;
+  title: string;
+  status: string;
+  category?: string;
+  became_aware_on?: string;
+  board_report_due?: string;
+  board_reported_on?: string;
+  people_affected?: number;
+};
+
+export type Processor = {
+  name: string;
+  service_type: string;
+  storage_country?: string;
+  active: number;
+  dpa_signed: number;
+  dpa_expires_on?: string;
+  purpose?: string;
+};
+
+export type OutsideSystem = {
+  name: string;
+  system_type: string;
+  data_held?: string;
+  reviewed_on?: string;
+  active: number;
+  retention_period?: string;
+};
+
+export type Purpose = { name: string; consent_required: number; channel?: string; enabled: number; description?: string };

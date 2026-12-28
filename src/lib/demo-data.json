@@ -1,0 +1,709 @@
+{
+ "results": [
+  {
+   "check_id": "SEC-01",
+   "title": "Two-factor authentication covers every desk user",
+   "status": "Fail",
+   "severity": "Critical",
+   "category": "Access security",
+   "finding": "Two-factor sign-in is off. 9 desk users sign in with a password only.",
+   "expected": "सक्रिय",
+   "fix": "System Settings > Login: tick Enable Two Factor Auth and pick OTP App. Then open Role list and tick 'Two Factor Authentication' on the desk roles (or on 'All'). Tell users first so they can set up an authenticator app.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "SEC-02",
+   "title": "Backups are encrypted",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "एन्क्रिप्टेड",
+   "fix": "System Settings > Backups: tick Encrypt Backups. Copy backup_encryption_key from site_config.json into your password vault (backups can't be restored without it). Keep off-site copies in a private, encrypted bucket.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "SEC-03",
+   "title": "Desk sessions expire within the allowed time",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "12 घंटे या कम।",
+   "fix": "System Settings > Login: set Session Expiry to the allowed hours (default 12:00).",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 1
+  },
+  {
+   "check_id": "SEC-04",
+   "title": "Error tracebacks are hidden from users",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "छिपा हुआ",
+   "fix": "System Settings: untick Allow Error Traceback. Errors are still saved in the Error Log.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 1
+  },
+  {
+   "check_id": "SEC-05",
+   "title": "Failed logins lock the account",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "5 या कम प्रयास, फिर 300 सेकंड या अधिक का लॉक-आउट।",
+   "fix": "System Settings > Login: Allow Consecutive Login Attempts = 5 or fewer, Allow Login After Fail = 300 seconds or more.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 1
+  },
+  {
+   "check_id": "SEC-06",
+   "title": "Strong password policy is enforced",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Access security",
+   "finding": "Password policy is off: weak passwords are accepted.",
+   "expected": "3+",
+   "fix": "System Settings > Password: tick Enable Password Policy and set Minimum Password Score to 3 or more.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 1
+  },
+  {
+   "check_id": "SEC-07",
+   "title": "Password reset logs out all other sessions",
+   "status": "Pass",
+   "severity": "Low",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "System Settings > Password: tick Logout From All Devices After Changing Password.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "SEC-08",
+   "title": "Site is served over HTTPS",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "https://",
+   "fix": "Install a TLS certificate (bench setup lets-encrypt or your load balancer) and set host_name in site_config.json to the https:// address.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "SEC-09",
+   "title": "Developer mode is off on this site",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Access security",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Remove developer_mode from site_config.json / common_site_config.json on production sites, then restart.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "LOG-01",
+   "title": "Login history (Activity Log) is kept for at least a year",
+   "status": "Warning",
+   "severity": "High",
+   "category": "Logging",
+   "finding": "Login history is kept for 90 days.",
+   "expected": "",
+   "fix": "Log Settings: set Activity Log to the retention days (default 365).",
+   "reference": "Rule 6(1)(c), 6(1)(e)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "LOG-02",
+   "title": "Export history (Access Log) is kept for at least a year",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Logging",
+   "finding": "Export history is cleared after 30 days.",
+   "expected": "",
+   "fix": "Log Settings: remove Access Log from 'Logs to clear' or set it to the retention days.",
+   "reference": "Rule 6(1)(c), 6(1)(e)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "LOG-03",
+   "title": "Document change history (Version) is kept for at least a year",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Logging",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Log Settings: remove Version from 'Logs to clear' or set it to the retention days.",
+   "reference": "Rule 6(1)(c)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "LOG-04",
+   "title": "Page-view history (Route History) is kept for at least a year",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Logging",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Log Settings: set Route History to the retention days. If the table grows too big, archive it rather than delete it.",
+   "reference": "Rule 6(1)(c)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "LOG-05",
+   "title": "Integration and webhook logs are kept for at least a year",
+   "status": "Pass",
+   "severity": "Low",
+   "category": "Logging",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Log Settings: set Integration Request and Webhook Request Log to the retention days.",
+   "reference": "Rule 6(1)(c)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "LOG-06",
+   "title": "API requests are logged (bots, apps, MCP, integrations)",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Logging",
+   "finding": "API requests are not logged. 2 integrations use API keys.",
+   "expected": "API कॉल को प्रॉक्सी पर लॉग करें (API कुंजी के उपयोगकर्ता के साथ nginx access log) और उन्हें 1 साल रखें, या API Request Log वाले Frappe संस्करण पर अपग्रेड करें।",
+   "fix": "System Settings: tick Log API Requests, and keep the API Request Log for the retention days in Log Settings.",
+   "reference": "Rule 6(1)(c)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "USR-01",
+   "title": "No desk user is on a public email domain (gmail, yahoo, ...)",
+   "status": "Fail",
+   "severity": "Critical",
+   "category": "Users and keys",
+   "finding": "2 desk users are on public email domains: bookings.desk@gmail.com, ops.travel@yahoo.com.",
+   "expected": "",
+   "fix": "Rename these users to an address on a domain you control (or a .local address with no mailbox for bots), set a random password and rotate their API secret. If a person truly must use a personal address, add it to 'Allowed public-email users' in DPDP Settings after approval.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "USR-02",
+   "title": "No shared or generic login accounts",
+   "status": "Warning",
+   "severity": "Medium",
+   "category": "Users and keys",
+   "finding": "1 account looks shared: frontdesk@saffrontrails.example.",
+   "expected": "हर व्यक्ति के लिए एक नामित लॉगिन; हर बॉट के लिए एक नामित, न्यूनतम-अधिकार वाला खाता।",
+   "fix": "Give every person their own named login. For bots, use one clearly named account per integration (e.g. whatsapp-bot@yourdomain.local) with only the roles it needs.",
+   "reference": "Rule 6(1)(b), 6(1)(c)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "USR-03",
+   "title": "Unused desk accounts are disabled",
+   "status": "Fail",
+   "severity": "Medium",
+   "category": "Users and keys",
+   "finding": "3 desk users haven't signed in for over 90 days.",
+   "expected": "",
+   "fix": "Disable desk users who no longer need access (left the company, project ended). Review the list every quarter.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "USR-04",
+   "title": "API keys belong to active, named integrations",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Users and keys",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Remove API keys from users that don't need them, regenerate keys at least once a year, and keep a register of which integration uses which key.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "USR-05",
+   "title": "Administrator account is not used for daily work",
+   "status": "Pass",
+   "severity": "Low",
+   "category": "Users and keys",
+   "finding": "Checked: nothing to fix.",
+   "expected": "रोज़ के काम के लिए नामित खाते।",
+   "fix": "Use named System Manager accounts for daily work so every change is traceable to a person. Keep the Administrator password in the vault for emergencies.",
+   "reference": "Rule 6(1)(c)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "PRM-01",
+   "title": "Only approved roles can export personal data",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Permissions",
+   "finding": "Sales User can export Customer, which holds passport numbers.",
+   "expected": "एक्सपोर्ट केवल DPDP Settings की स्वीकृत भूमिकाओं के लिए।",
+   "fix": "Role Permissions Manager: untick Export on the doctypes listed, for every role not in 'Approved export roles' (DPDP Settings). Keep export with one manager role per area.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "PRM-02",
+   "title": "Self-service and portal roles can't export, import or share personal data",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Permissions",
+   "finding": "Checked: nothing to fix.",
+   "expected": "कोई नहीं",
+   "fix": "Role Permissions Manager: remove Export, Import and Share from the listed roles. For Employee data, rely on User Permissions (one record per employee) or 'Only If Creator'.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "PRM-03",
+   "title": "Guest and 'All' roles can't read personal data",
+   "status": "Pass",
+   "severity": "Critical",
+   "category": "Permissions",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Role Permissions Manager: remove Read for Guest and All on the doctypes listed.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "PRM-04",
+   "title": "User Permissions are applied strictly",
+   "status": "Warning",
+   "severity": "Low",
+   "category": "Permissions",
+   "finding": "Strict user permissions are off.",
+   "expected": "",
+   "fix": "System Settings > Permissions: tick Apply Strict User Permissions, so records with an empty link field are hidden from users who are limited by User Permissions.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "PRM-05",
+   "title": "Document sharing is controlled",
+   "status": "Pass",
+   "severity": "Low",
+   "category": "Permissions",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "If staff don't need to share single records with other users, tick Disable Document Sharing in System Settings. Otherwise keep Share permission only on roles that need it.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "FLD-01",
+   "title": "Bank, PAN, ID and health fields are hidden from ordinary roles",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Sensitive fields",
+   "finding": "Passport Number, Date of Birth and Dietary or medical needs on Customer are visible to every role that reads Customer.",
+   "expected": "Perm Level 1 या उससे ऊपर।",
+   "fix": "Customize Form: set 'Perm Level' to 1 on each field listed. Then in Role Permissions Manager give level 1 Read only to the managers who need it (e.g. HR Manager, Accounts Manager).",
+   "reference": "Rule 6(1)(a), 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "FLD-02",
+   "title": "No full (unmasked) Aadhaar numbers are stored",
+   "status": "Pass",
+   "severity": "Critical",
+   "category": "Sensitive fields",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Store only the last 4 digits (XXXX-XXXX-1234), or use a Password-type field so the value is encrypted. Run a one-time patch to mask the existing values.",
+   "reference": "Rule 6(1)(a); Aadhaar Act Sec 29",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "FIL-01",
+   "title": "ID, KYC and payroll documents are not public files",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Files",
+   "finding": "2 passport copies are public files: passport_copy_ananya.pdf, passport_copy_rohit.pdf.",
+   "expected": "",
+   "fix": "Open each file listed and tick 'Is Private' (or delete it if not needed). Public files can be opened by anyone who has the link.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "FIL-02",
+   "title": "Files attached to personal-data records are private",
+   "status": "Warning",
+   "severity": "Medium",
+   "category": "Files",
+   "finding": "14 attachments on Customer records are public.",
+   "expected": "",
+   "fix": "Make the listed attachments private. In custom forms, set 'Make Attachments Public' off.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "FIL-03",
+   "title": "Guests can't upload files",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Files",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "System Settings > Files: untick Allow Guests to Upload Files.",
+   "reference": "Rule 6(1)(a)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "FIL-04",
+   "title": "Location data (EXIF) is stripped from uploaded photos",
+   "status": "Fail",
+   "severity": "Low",
+   "category": "Files",
+   "finding": "Location data is kept in uploaded photos.",
+   "expected": "",
+   "fix": "System Settings > Files: tick Strip EXIF tags from uploaded images.",
+   "reference": "Sec 8(4)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "WEB-01",
+   "title": "Privacy notice is published",
+   "status": "Manual",
+   "severity": "High",
+   "category": "Notice and website",
+   "finding": "No privacy notice is published yet.",
+   "expected": "प्रकाशित",
+   "fix": "Open DPDP Privacy Notice, add one, click Generate (it fills in from the data map, processors, retention rules and DPDP Settings), edit it, tick the review checklist and Publish. Or enter the URL of your own notice in DPDP Settings. Link it from the website footer, portal login and WhatsApp opt-in (Snippets).",
+   "reference": "Sec 5, Rule 3",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "WEB-02",
+   "title": "Grievance officer contact is published",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Notice and website",
+   "finding": "Checked: nothing to fix.",
+   "expected": "नाम और ईमेल प्रकाशित",
+   "fix": "Enter the grievance officer's name, email and phone in DPDP Settings, and show them in the privacy notice and website footer.",
+   "reference": "Sec 8(10), Rule 9",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "WEB-03",
+   "title": "Public sign-up is disabled (unless the portal needs it)",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Notice and website",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Website Settings: tick Disable Signup, unless customers must register themselves. If they must, keep the privacy notice on the sign-up page.",
+   "reference": "Rule 6(1)(b)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "WEB-04",
+   "title": "Usage telemetry to Frappe is off (or approved)",
+   "status": "Pass",
+   "severity": "Low",
+   "category": "Notice and website",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "System Settings: untick Enable Telemetry, unless the business has approved sharing usage data with Frappe and listed it in the sub-processor register.",
+   "reference": "Sec 8(2)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "WEB-05",
+   "title": "Website analytics is covered by the privacy notice",
+   "status": "N/A",
+   "severity": "Low",
+   "category": "Notice and website",
+   "finding": "No website analytics is set up.",
+   "expected": "",
+   "fix": "If Google Analytics is needed, mention it in the privacy notice and keep 'Anonymize IP' ticked. Otherwise clear the Google Analytics ID in Website Settings.",
+   "reference": "Sec 5, Sec 6",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-01",
+   "title": "Personal data inventory is documented",
+   "status": "Warning",
+   "severity": "High",
+   "category": "Governance",
+   "finding": "Data map has 6 fields waiting for review.",
+   "expected": "फ़ील्ड पुष्ट और मैप समीक्षित चिह्नित",
+   "fix": "Open the DPDP Data Map, click Scan, confirm or reject each suggested field, add its purpose, lawful basis and retention, then click 'Mark map reviewed'. Review it again every year.",
+   "reference": "Sec 8(1), Rule 6",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-02",
+   "title": "Data Processing Agreement signed with the processor / client",
+   "status": "Fail",
+   "severity": "High",
+   "category": "Governance",
+   "finding": "5 outside services have no signed agreement on file.",
+   "expected": "तारीख और साक्ष्य के साथ पुष्ट",
+   "fix": "Sign a DPA with every outside service that handles personal data (ERP host, implementer, gateways). List each one in DPDP Processor with the signed DPA attached and its expiry date. Until the register has entries, the tick box in DPDP Settings is used.",
+   "reference": "Sec 8(2)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-03",
+   "title": "Retention and erasure policy is approved",
+   "status": "Manual",
+   "severity": "Medium",
+   "category": "Governance",
+   "finding": "No retention rule is approved yet.",
+   "expected": "नियम सक्षम और स्वीकृत",
+   "fix": "Set up a DPDP Retention Rule for each kind of personal data (presets cover leads, applicants, ex-employees, customers and contacts), check the dry run, and approve it. Accounts and tax records stay.",
+   "reference": "Sec 8(7), Rule 8",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-04",
+   "title": "Breach response runbook and owner exist (72-hour reporting)",
+   "status": "Manual",
+   "severity": "High",
+   "category": "Governance",
+   "finding": "Incident owner is set; the runbook link is missing.",
+   "expected": "तारीख और साक्ष्य के साथ पुष्ट",
+   "fix": "Write the incident runbook, then set the incident owner, backup owner, runbook link and review date in DPDP Settings. Log every incident in DPDP Incident; review the runbook every year.",
+   "reference": "Sec 8(6), Rule 7",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-05",
+   "title": "Sub-processor and data-sharing register is maintained",
+   "status": "Pass",
+   "severity": "Medium",
+   "category": "Governance",
+   "finding": "Checked: nothing to fix.",
+   "expected": "तारीख और साक्ष्य के साथ पुष्ट",
+   "fix": "Open DPDP Processor, click 'Find services on this site', add what it finds, then add anything it can't see (hosting, AI providers, Tally, your implementer) with the country where the data is kept. Until the register has entries, the tick box in DPDP Settings is used.",
+   "reference": "Sec 8(2), Sec 16",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-06",
+   "title": "Process to handle access, correction and erasure requests",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Governance",
+   "finding": "Checked: nothing to fix.",
+   "expected": "तारीख और साक्ष्य के साथ पुष्ट",
+   "fix": "Link /privacy-request from the privacy notice, set the reply period and privacy inbox in DPDP Settings, and handle each request in DPDP Rights Request. Until the first request arrives, confirm the process here.",
+   "reference": "Sec 11-14, Rule 14",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-07",
+   "title": "Marketing consent is captured and opt-out works",
+   "status": "Pass",
+   "severity": "High",
+   "category": "Governance",
+   "finding": "Checked: nothing to fix.",
+   "expected": "",
+   "fix": "Set up each purpose in DPDP Purpose, link Email Groups to a purpose, record consent in DPDP Consent (or let people use the /dpdp-consent page), and pass STOP replies to handle_inbound_message. If the site sends no promotional messages, tick that in DPDP Settings instead.",
+   "reference": "Sec 6",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-08",
+   "title": "Staff data-protection training in the last 12 months",
+   "status": "Manual",
+   "severity": "Low",
+   "category": "Governance",
+   "finding": "Not yet confirmed in DPDP Settings.",
+   "expected": "तारीख और साक्ष्य के साथ पुष्ट",
+   "fix": "Train every user on handling personal data, no shared logins, no personal exports, incident reporting. Record the training date in DPDP Settings.",
+   "reference": "Rule 6",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "GOV-09",
+   "title": "Systems outside this site are listed and reviewed every year",
+   "status": "Fail",
+   "severity": "Medium",
+   "category": "Governance",
+   "finding": "Not reviewed in the last year: Office CCTV. Passport copies spreadsheet has 2 answers of No.",
+   "expected": "Each system reviewed yearly",
+   "fix": "Open DPDP Outside System and add each system the app can't read that holds personal data. Answer its yearly checklist and click Mark reviewed.",
+   "reference": "Sec 8(1), Sec 8(5)",
+   "auto_fixable": 0
+  },
+  {
+   "check_id": "CHD-01",
+   "title": "Children's data is handled with verifiable parental consent",
+   "status": "Warning",
+   "severity": "Critical",
+   "category": "Children's data",
+   "finding": "1 record is marked as a child; parental consent is not recorded yet.",
+   "expected": "",
+   "fix": "Tick 'Is a child' on records of anyone under 18 (set automatically from the date of birth on Student and Patient), then use 'Parental consent' on each record: a code to the parent's email or phone, or a signed form. Promotions to children are blocked. Without flagged records, answer the question in DPDP Settings.",
+   "reference": "Sec 9, Rule 10",
+   "auto_fixable": 0
+  }
+ ],
+ "steps": [
+  {
+   "key": "owner",
+   "route": [
+    "List",
+    "User"
+   ],
+   "title": "Choose who looks after DPDP",
+   "why": "One person should own data protection: usually the business owner or a manager.",
+   "how": "Open that person's user record, go to Roles and tick DPDP Owner. Give DPDP Auditor to your auditor.",
+   "done": true
+  },
+  {
+   "key": "contacts",
+   "route": [
+    "Form",
+    "DPDP Settings"
+   ],
+   "title": "Name your grievance officer",
+   "why": "People must know whom to contact about their data.",
+   "how": "In DPDP Settings, fill in the grievance officer's name, email and phone.",
+   "done": true
+  },
+  {
+   "key": "datamap",
+   "route": [
+    "dpdp-data-map"
+   ],
+   "title": "Find where personal data is kept",
+   "why": "You can only protect data you know about.",
+   "how": "Open the Data Map and click Scan now. Confirm each suggested field, then click Mark map reviewed.",
+   "done": true
+  },
+  {
+   "key": "audit",
+   "route": [
+    "dpdp-dashboard"
+   ],
+   "title": "Run your first check-up",
+   "why": "The check-up looks at your site's settings and records and gives a score with what to fix.",
+   "how": "Open the DPDP Dashboard and click Run DPDP Audit. It takes a minute or two.",
+   "done": true
+  },
+  {
+   "key": "children",
+   "route": [
+    "List",
+    "Student"
+   ],
+   "title": "Get parents' consent for children",
+   "why": "For anyone under 18 the law needs a parent's or guardian's consent that you can prove.",
+   "how": "Open each child's record and use Parental consent: send a code to the parent or attach a signed form, and tick only what the parent agrees to.",
+   "done": false
+  },
+  {
+   "key": "outside",
+   "route": [
+    "List",
+    "DPDP Outside System"
+   ],
+   "title": "List the systems outside ERPNext",
+   "why": "CCTV, biometric attendance, bus GPS, learning platforms, online stores and spreadsheets hold personal data too, and the app can't read them.",
+   "how": "Add each one in DPDP Outside System, answer its checklist and click Mark reviewed. Do it again every year.",
+   "done": false
+  },
+  {
+   "key": "purposes",
+   "route": [
+    "List",
+    "DPDP Purpose"
+   ],
+   "title": "List why you message people",
+   "why": "Promotions need the person's consent, and you must be able to prove it.",
+   "how": "Add one purpose for each reason you message people, such as Offers and discounts, and say whether it needs consent.",
+   "done": true
+  },
+  {
+   "key": "retention",
+   "route": [
+    "List",
+    "DPDP Retention Rule"
+   ],
+   "title": "Decide how long you keep data",
+   "why": "Data you no longer need must be deleted or made anonymous.",
+   "how": "Open a suggested rule, agree the period with your accountant, click Dry run to see what it would change, then approve it.",
+   "done": false
+  },
+  {
+   "key": "requests",
+   "route": [
+    "Form",
+    "DPDP Settings"
+   ],
+   "title": "Be ready for requests from people",
+   "why": "People can ask to see, correct or delete their data, and you must reply within the time you promise.",
+   "how": "Link the /privacy-request page from your website and choose a privacy inbox in DPDP Settings. Requests name the systems in DPDP Outside System so you check those too.",
+   "done": false
+  },
+  {
+   "key": "notice",
+   "route": [
+    "List",
+    "DPDP Privacy Notice"
+   ],
+   "title": "Publish your privacy notice",
+   "why": "People must be told what you collect, why, and how to reach you.",
+   "how": "Add a notice and click Generate. Read and correct it, tick the checklist, then click Publish.",
+   "done": false
+  },
+  {
+   "key": "processors",
+   "route": [
+    "List",
+    "DPDP Processor"
+   ],
+   "title": "List the outside services that get your data",
+   "why": "Your host, email and SMS providers and partners handle your customers' data for you. You need a written agreement with each.",
+   "how": "Open the processor list and click Find services on this site. Then add the ones the app can't see, such as hosting or your accountant.",
+   "done": true
+  },
+  {
+   "key": "breach",
+   "route": [
+    "Form",
+    "DPDP Settings"
+   ],
+   "title": "Get ready for a data breach",
+   "why": "A breach must be reported to the Data Protection Board within 72 hours.",
+   "how": "In DPDP Settings, under Breach response, choose who handles a breach and a backup, and link your written plan.",
+   "done": false
+  },
+  {
+   "key": "fix",
+   "route": [
+    "dpdp-dashboard"
+   ],
+   "title": "Fix the most serious gaps",
+   "why": "Critical gaps are the ones most likely to lead to a data leak.",
+   "how": "On the dashboard, start with Fix these first. Apply Safe Fixes changes the settings the app can change; ask your ERPNext partner for the rest. Then run the check-up again.",
+   "done": false
+  },
+  {
+   "key": "summary",
+   "route": [
+    "Form",
+    "DPDP Settings"
+   ],
+   "title": "Get a monthly report by email",
+   "why": "The app checks again every month and tells you if anything got worse.",
+   "how": "In DPDP Settings, set Run the audit automatically to Monthly and tick Send the monthly summary.",
+   "done": false
+  }
+ ]
+}

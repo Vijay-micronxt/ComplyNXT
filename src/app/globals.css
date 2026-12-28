@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* A light, calm business-software look: white surfaces, one blue, soft borders. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef5fd;
+  --color-brand-100: #d7e7fa;
+  --color-brand-200: #b0d0f4;
+  --color-brand-300: #7db1ec;
+  --color-brand-400: #4a8fe2;
+  --color-brand-500: #1f6fd6;
+  --color-brand-600: #155bb8;
+  --color-brand-700: #124994;
+  --color-brand-800: #123d78;
+  --color-brand-900: #10305c;
+
+  --color-ink-900: #1b2433;
+  --color-ink-700: #3c475a;
+  --color-ink-500: #677287;
+  --color-ink-300: #a9b1c0;
+  --color-line: #e3e8ef;
+  --color-canvas: #f6f8fb;
+
+  --color-ok: #16865a;
+  --color-warn: #c27a06;
+  --color-bad: #d23f3f;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 10px 30px -12px rgb(16 48 92 / 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink-900);
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-white shadow-card;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand-500 text-white hover:bg-brand-600;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink-900 hover:border-brand-300 hover:text-brand-600;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-600;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+}

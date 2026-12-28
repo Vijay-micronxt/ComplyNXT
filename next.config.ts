@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Every page is static and all data is fetched in the browser, so the build is plain files in out/.
-  // Any static host serves it (AWS Amplify, S3 + CloudFront, nginx). trailingSlash makes each route a
-  // folder with index.html, which static hosts serve without rewrite rules.
-  output: "export",
+  // Every page is prerendered and all data is fetched in the browser. AWS Amplify hosts it with its
+  // Next.js support (platform WEB_COMPUTE, artifacts in .next), as AWS asks for Next.js 14 and later.
+  // trailingSlash keeps the OAuth callback at /auth/callback/ (the address registered on the site).
   trailingSlash: true,
-  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {

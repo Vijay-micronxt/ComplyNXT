@@ -25,7 +25,7 @@ Browser ──(OAuth 2 + PKCE)──▶ ERPNext site: frappe.integrations.oauth2
                               frappe.client.get_list / get  (DPDP doctypes)
 ```
 
-- Every page is static. All data is fetched in the browser from the customer's site, as the logged-in
+- Every page is prerendered. All data is fetched in the browser from the customer's site, as the logged-in
   user, so the site's own permissions apply: only System Manager, DPDP Owner and DPDP Auditor see DPDP
   data. Nothing is stored on the host.
 - The token is kept in `sessionStorage` (this tab only), refreshed when it expires and revoked on log out.
@@ -52,9 +52,8 @@ See [docs/ERPNEXT_SETUP.md](docs/ERPNEXT_SETUP.md): an OAuth Client, `allow_cors
 
 ## Host it
 
-`npm run build` writes a static site to `out/` (`output: "export"` in `next.config.ts`), so any static
-host serves it. It runs on AWS Amplify: `amplify.yml` is the build, `customHttp.yml` the security
-headers. Steps in [docs/HOSTING.md](docs/HOSTING.md).
+It runs on AWS Amplify (Next.js hosting): `amplify.yml` is the build, `customHttp.yml` the security
+headers. Every page is prerendered, so any Next.js host works too (Vercel, or `npm start` behind nginx). Steps in [docs/HOSTING.md](docs/HOSTING.md).
 
 The `NEXT_PUBLIC_*` variables are read at build time, so redeploy after changing them. One build
 serves one ERPNext site.

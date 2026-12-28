@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { api } from "@/lib/api";
-import { deskUrl } from "@/lib/config";
-import { useData, useSession } from "@/components/app/session";
+import { useData } from "@/components/app/session";
 import { ErrorBox, Loading, PageHead } from "@/components/app/Shell";
 import { Table } from "@/components/app/Table";
 import { Pill, Stat, fmtDateTime } from "@/components/ui/bits";
@@ -15,7 +15,6 @@ function clock(dueOn?: string, reportedOn?: string) {
 }
 
 export default function Breaches() {
-  const { mode } = useSession();
   const dash = useData(api.dashboard);
   const { data, error, loading, reload } = useData(api.incidents);
   if (loading || dash.loading) return <Loading />;
@@ -37,15 +36,10 @@ export default function Breaches() {
         head={["Incident", "What happened", "Kind", "Aware since", "People affected", "Board report"]}
         empty="No incidents logged."
         rows={(data || []).map((i) => {
-          const href = mode === "live" ? deskUrl(["Form", "DPDP Incident", i.name]) : null;
           return [
-            href ? (
-              <a href={href} target="_blank" rel="noreferrer" className="font-medium text-brand-600 hover:underline">
-                {i.name}
-              </a>
-            ) : (
-              <span className="font-medium">{i.name}</span>
-            ),
+            <Link key="n" href={{ pathname: "/app/breaches/view/", query: { name: i.name } }} className="font-medium text-brand-600 hover:underline">
+              {i.name}
+            </Link>,
             <span key="t">
               {i.title}
               <div className="mt-1">

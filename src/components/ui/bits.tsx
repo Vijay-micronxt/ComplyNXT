@@ -87,3 +87,6 @@ export const fmtDateTime = (s?: string | null) =>
 
 /** Whole hours from now until a site datetime ("2026-12-28 10:00:00"); negative once it has passed. */
 export const hoursUntil = (s: string) => Math.round((new Date(s.replace(" ", "T")).getTime() - Date.now()) / 3600_000);
+
+/** Whole days since a date ("2026-12-28"). */
+export const daysSince = (s: string) => Math.floor((Date.now() - new Date(s).getTime()) / 86400_000);

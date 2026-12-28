@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { api } from "@/lib/api";
-import { deskUrl } from "@/lib/config";
-import { useData, useSession } from "@/components/app/session";
+import { useData } from "@/components/app/session";
 import { ErrorBox, Loading, PageHead } from "@/components/app/Shell";
 import { Table } from "@/components/app/Table";
 import { Pill, Stat, fmtDate } from "@/components/ui/bits";
@@ -21,7 +21,6 @@ function review(on?: string) {
 }
 
 export default function Services() {
-  const { mode } = useSession();
   const dash = useData(api.dashboard);
   const procs = useData(api.processors);
   const sys = useData(api.systems);
@@ -29,16 +28,11 @@ export default function Services() {
   if (procs.error || sys.error) return <ErrorBox error={(procs.error || sys.error)!} retry={procs.reload} />;
   const p = dash.data?.processors;
   const o = dash.data?.outside;
-  const link = (doctype: string, name: string) => {
-    const href = mode === "live" ? deskUrl(["Form", doctype, name]) : null;
-    return href ? (
-      <a href={href} target="_blank" rel="noreferrer" className="font-medium text-brand-600 hover:underline">
-        {name}
-      </a>
-    ) : (
-      <span className="font-medium">{name}</span>
-    );
-  };
+  const link = (page: "service" | "system", name: string) => (
+    <Link href={{ pathname: `/app/services/${page}/`, query: { name } }} className="font-medium text-brand-600 hover:underline">
+      {name}
+    </Link>
+  );
 
   return (
     <>
@@ -55,7 +49,7 @@ export default function Services() {
         head={["Service", "Type", "What it does", "Country", "Agreement"]}
         empty="No outside services listed."
         rows={(procs.data || []).map((x) => [
-          link("DPDP Processor", x.name),
+          link("service", x.name),
           x.service_type,
           <span key="p" className="text-xs text-ink-700">{x.purpose || "—"}</span>,
           x.storage_country || "—",
@@ -74,7 +68,7 @@ export default function Services() {
         head={["System", "Type", "Personal data held", "Kept for", "Last review"]}
         empty="No outside systems listed."
         rows={(sys.data || []).map((x) => [
-          link("DPDP Outside System", x.name),
+          link("system", x.name),
           x.system_type,
           <span key="d" className="text-xs text-ink-700">{x.data_held || "—"}</span>,
           x.retention_period || "—",

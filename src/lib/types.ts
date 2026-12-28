@@ -131,6 +131,30 @@ export type Incident = {
   people_affected?: number;
 };
 
+export type IncidentDoc = Incident & {
+  personal_data?: string;
+  detected_on?: string;
+  reported_by?: string;
+  incident_owner?: string;
+  description?: string;
+  affected_doctypes?: string;
+  data_categories?: string;
+  people_affected_is_estimate?: number;
+  likely_consequences?: string;
+  containment?: string;
+  root_cause?: string;
+  safety_advice?: string;
+  preventive_measures?: string;
+  board_reference?: string;
+  people_notified_on?: string;
+  people_notified_count?: number;
+  clients_notified_on?: string;
+  timeline?: { at?: string; action?: string; by?: string }[];
+  lessons?: string;
+  closed_on?: string;
+  reported_on_time?: number;
+};
+
 export type Processor = {
   name: string;
   service_type: string;
@@ -141,6 +165,17 @@ export type Processor = {
   purpose?: string;
 };
 
+export type ProcessorDoc = Processor & {
+  data_categories?: string;
+  storage_region?: string;
+  contract_ref?: string;
+  dpa_start?: string;
+  certifications?: string;
+  breach_contact?: string;
+  found_by?: string;
+  notes?: string;
+};
+
 export type OutsideSystem = {
   name: string;
   system_type: string;
@@ -148,6 +183,15 @@ export type OutsideSystem = {
   reviewed_on?: string;
   active: number;
   retention_period?: string;
+};
+
+export type OutsideSystemDoc = OutsideSystem & {
+  looked_after_by?: string;
+  processor?: string;
+  about_whom?: string;
+  reviewed_by?: string;
+  review_ref?: string;
+  checklist?: { question: string; answer?: string; note?: string }[];
 };
 
 export type Purpose = { name: string; consent_required: number; channel?: string; enabled: number; description?: string };

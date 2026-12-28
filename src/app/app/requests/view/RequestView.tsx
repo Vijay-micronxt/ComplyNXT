@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import type { ReactNode } from "react";
 import { api } from "@/lib/api";
 import type { FoundRecord, RightsRequestDoc } from "@/lib/types";
 import { useData } from "@/components/app/session";
 import { ErrorBox, Loading } from "@/components/app/Shell";
+import { Back, Field, Section } from "@/components/app/Detail";
 import { Pill, fmtDate, fmtDateTime, type Tone } from "@/components/ui/bits";
 
 const DONE = ["Completed", "Rejected"];
@@ -29,24 +28,6 @@ function daysLeft(due?: string): number | null {
 function plain(html?: string): string {
   if (!html) return "";
   return new DOMParser().parseFromString(html, "text/html").body.textContent?.trim() || "";
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="card p-5">
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-ink-500">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[9rem_1fr] gap-3 py-1.5 text-sm">
-      <dt className="text-ink-500">{label}</dt>
-      <dd className="min-w-0 break-words">{children ?? "—"}</dd>
-    </div>
-  );
 }
 
 function Steps({ r }: { r: RightsRequestDoc }) {
@@ -103,17 +84,13 @@ export function RequestView() {
   const name = useSearchParams().get("name") || "";
   const { data: r, error, loading, reload } = useData(() => api.request(name), [name]);
 
-  const back = (
-    <Link href="/app/requests/" className="text-sm font-medium text-brand-600 hover:underline">
-      ← All requests
-    </Link>
-  );
+  const back = <Back href="/app/requests/" label="All requests" />;
   if (!name) return <ErrorBox error="No request chosen." />;
   if (loading) return <Loading />;
   if (error || !r)
     return (
       <>
-        <div className="mb-4">{back}</div>
+        {back}
         <ErrorBox error={error || "Request not found."} retry={reload} />
       </>
     );
@@ -124,7 +101,7 @@ export function RequestView() {
 
   return (
     <>
-      <div className="mb-4">{back}</div>
+      {back}
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="text-xs font-medium text-ink-500">{r.name}</div>

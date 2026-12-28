@@ -1,6 +1,7 @@
 # Hosting ComplyNXT on AWS Amplify
 
-App: `https://main.d3p30xxnix9xl9.amplifyapp.com/` (branch `main`, repository Vijay-micronxt/ComplyNXT).
+App: `https://complynxt.storenxt.in/` (custom domain), also at `https://main.d3p30xxnix9xl9.amplifyapp.com/`.
+Branch `main`, repository Vijay-micronxt/ComplyNXT.
 
 Amplify runs `amplify.yml` on every push to `main`: `npm ci`, `npm run build`, publish `.next`. It hosts
 the app with its Next.js support (platform **WEB_COMPUTE**), which AWS requires for Next.js 14 and
@@ -28,15 +29,22 @@ connected.
 
 Follow [ERPNEXT_SETUP.md](ERPNEXT_SETUP.md) with these values:
 
-- OAuth Client > Redirect URIs and Default Redirect URI:
-  `https://main.d3p30xxnix9xl9.amplifyapp.com/auth/callback/` (the `/` at the end matters)
-- CORS:
+- OAuth Client > **Redirect URIs**, on one line, separated by a single space (Frappe compares each
+  address exactly, including the `/` at the end):
 
-  ```bash
-  bench --site <site> set-config allow_cors "https://main.d3p30xxnix9xl9.amplifyapp.com"
+  ```
+  https://complynxt.storenxt.in/auth/callback/ https://main.d3p30xxnix9xl9.amplifyapp.com/auth/callback/
   ```
 
-  (origin only: no path, no `/` at the end)
+- OAuth Client > **Default Redirect URI**: `https://complynxt.storenxt.in/auth/callback/`
+- CORS, in `sites/<site>/site_config.json` (origins only: no path, no `/` at the end):
+
+  ```
+  "allow_cors": ["https://complynxt.storenxt.in", "https://main.d3p30xxnix9xl9.amplifyapp.com"]
+  ```
+
+ComplyNXT sends the address of the page it is opened on, so every address people use must be in
+both lists. *"Mismatching redirect URI"* on login means the address isn't in Redirect URIs exactly.
 
 ## 3. Own domain (later)
 

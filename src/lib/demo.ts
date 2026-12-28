@@ -1,7 +1,23 @@
 // Made-up data for the demo: a travel agency. No real person or company.
 
 import data from "./demo-data.json";
-import type { Action, AuditResult, Dashboard, FoundRecord, Guide, Incident, OutsideSystem, Processor, Purpose, RightsRequest, RightsRequestDoc, Severity } from "./types";
+import type {
+  Action,
+  AuditResult,
+  Dashboard,
+  FoundRecord,
+  Guide,
+  Incident,
+  IncidentDoc,
+  OutsideSystem,
+  OutsideSystemDoc,
+  Processor,
+  ProcessorDoc,
+  Purpose,
+  RightsRequest,
+  RightsRequestDoc,
+  Severity,
+} from "./types";
 
 export const later = <T,>(value: T, ms = 350): Promise<T> => new Promise((r) => setTimeout(() => r(value), ms));
 
@@ -195,3 +211,107 @@ export const purposes: Purpose[] = [
   { name: "Booking updates", consent_required: 0, channel: "Any", enabled: 1, description: "Tickets, vouchers, itinerary changes and travel alerts for a booked trip." },
   { name: "Holiday offers and deals", consent_required: 1, channel: "Any", enabled: 1, description: "Holiday packages, seasonal deals and early-bird offers by WhatsApp, SMS and email." },
 ];
+
+function find<T extends { name: string }>(rows: T[], name: string, what: string): T {
+  const row = rows.find((r) => r.name === name);
+  if (!row) throw new Error(`${what} ${name} was not found.`);
+  return row;
+}
+
+const INCIDENT_DETAILS: Record<string, Partial<IncidentDoc>> = {
+  "DPDP-INC-DEMO-02": {
+    personal_data: "Yes",
+    detected_on: hours(-42),
+    reported_by: "frontdesk@saffrontrails.example",
+    incident_owner: me.email,
+    description: "An office laptop was stolen from a car. It had a folder of passport scans for upcoming group tours. The disk was not encrypted.",
+    affected_doctypes: "File (passport scans), Customer",
+    data_categories: "Passport numbers and scans, names, dates of birth",
+    people_affected_is_estimate: 1,
+    likely_consequences: "Identity fraud using passport details.",
+    containment: "Laptop account disabled; ERPNext and email passwords changed for the user; police complaint filed.",
+    root_cause: "Passport scans were copied to the laptop instead of staying on the site as private files.",
+    safety_advice: "Watch for messages asking for passport or visa details. We will never ask for them by WhatsApp.",
+    timeline: [
+      { at: hours(-42), action: "Laptop reported stolen by the front desk.", by: "frontdesk@saffrontrails.example" },
+      { at: hours(-41), action: "Incident logged; 72-hour clock started.", by: me.email },
+      { at: hours(-39), action: "User's passwords reset and sessions logged out.", by: me.email },
+      { at: hours(-20), action: "Estimated 120 travellers affected from the folder list.", by: me.email },
+    ],
+  },
+  "DPDP-INC-DEMO-01": {
+    personal_data: "Yes",
+    detected_on: hours(-24 * 95),
+    reported_by: me.email,
+    incident_owner: me.email,
+    description: "A booking confirmation with a traveller's name, phone and itinerary was emailed to another customer with a similar name.",
+    affected_doctypes: "Sales Order",
+    data_categories: "Name, phone, travel dates",
+    likely_consequences: "Low: one person's itinerary seen by one other customer.",
+    containment: "Asked the recipient to delete the email; they confirmed.",
+    root_cause: "Customer picked from a list by name without checking the email address.",
+    safety_advice: "No action needed. Contact us if you notice anything unusual.",
+    preventive_measures: "Booking emails now show the customer's email address before sending.",
+    board_reference: "DPB/2026/DEMO/0193",
+    people_notified_on: hours(-24 * 93),
+    people_notified_count: 1,
+    timeline: [
+      { at: hours(-24 * 95), action: "Customer called to say they got someone else's booking.", by: me.email },
+      { at: hours(-24 * 94), action: "Recipient confirmed the email was deleted.", by: me.email },
+      { at: hours(-24 * 93), action: "Reported to the Board and the traveller told.", by: me.email },
+    ],
+    lessons: "Check the address before sending anything with personal details.",
+    closed_on: hours(-24 * 80),
+    reported_on_time: 1,
+  },
+};
+
+export const incidentDoc = (name: string): IncidentDoc => ({ ...find(incidents, name, "Incident"), ...INCIDENT_DETAILS[name] });
+
+const PROCESSOR_DETAILS: Record<string, Partial<ProcessorDoc>> = {
+  "PayQuick Gateway": { data_categories: "Name, phone, email, card or UPI reference", storage_region: "Mumbai", contract_ref: "PQ-MSA-2025-114", dpa_start: days(-200), certifications: "PCI DSS, ISO 27001", breach_contact: "security@payquick.example", found_by: "Payment Gateway Account on the site" },
+  "ChatReach Messaging": { data_categories: "Name, mobile number, message text", storage_region: "EU (Dublin)", found_by: "WhatsApp settings on the site", notes: "Asked for their standard DPA on 2 Dec." },
+  "Desert Palm Hotels": { data_categories: "Name, passport number, date of birth, room preferences", notes: "Booked by email; no agreement yet." },
+  "Andaman Sea Resorts": { data_categories: "Name, passport number, phone" },
+  "EasyVisa Agents": { data_categories: "Passport scans, photos, bank statements for visa files", storage_region: "Delhi", breach_contact: "ops@easyvisa.example" },
+  "SkyLink Air Booking": { data_categories: "Name, date of birth, passport number, phone", storage_region: "EU", found_by: "Added by hand" },
+};
+
+export const processorDoc = (name: string): ProcessorDoc => ({ ...find(processors, name, "Outside service"), ...PROCESSOR_DETAILS[name] });
+
+const SYSTEM_DETAILS: Record<string, Partial<OutsideSystemDoc>> = {
+  "Office CCTV": {
+    looked_after_by: "frontdesk@saffrontrails.example",
+    about_whom: "Visitors and staff at the front desk",
+    checklist: [
+      { question: "Is there a sign telling people about CCTV?", answer: "Yes" },
+      { question: "Is footage deleted after the retention period?", answer: "" },
+      { question: "Is the recorder locked, with its own password?", answer: "" },
+      { question: "Is access to footage limited to named people?", answer: "" },
+    ],
+  },
+  "Online booking website": {
+    looked_after_by: me.email,
+    about_whom: "Travellers and people who send enquiries",
+    reviewed_by: me.email,
+    review_ref: "Website review notes, Aug 2026",
+    checklist: [
+      { question: "Does it show the privacy notice where data is collected?", answer: "Yes" },
+      { question: "Does it ask for marketing consent separately?", answer: "Yes" },
+      { question: "Are enquiries that never became bookings deleted?", answer: "Yes", note: "After 12 months" },
+      { question: "Is it run by an outside company with an agreement?", answer: "Doesn't apply", note: "Built in-house" },
+    ],
+  },
+  "Passport copies spreadsheet": {
+    looked_after_by: "visa.desk@saffrontrails.example",
+    about_whom: "Travellers applying for visas",
+    reviewed_by: me.email,
+    checklist: [
+      { question: "Is the file shared only with the people who need it?", answer: "No", note: "Shared with the whole office drive" },
+      { question: "Are rows deleted once the trip is over?", answer: "No" },
+      { question: "Is the file protected by sign-in with two-factor?", answer: "Yes" },
+    ],
+  },
+};
+
+export const systemDoc = (name: string): OutsideSystemDoc => ({ ...find(systems, name, "System"), ...SYSTEM_DETAILS[name] });

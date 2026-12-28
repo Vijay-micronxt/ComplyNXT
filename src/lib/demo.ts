@@ -14,6 +14,8 @@ import type {
   Processor,
   ProcessorDoc,
   Purpose,
+  PurposeDoc,
+  ConsentEntry,
   RightsRequest,
   RightsRequestDoc,
   Severity,
@@ -315,3 +317,25 @@ const SYSTEM_DETAILS: Record<string, Partial<OutsideSystemDoc>> = {
 };
 
 export const systemDoc = (name: string): OutsideSystemDoc => ({ ...find(systems, name, "System"), ...SYSTEM_DETAILS[name] });
+
+const PURPOSE_DETAILS: Record<string, Partial<PurposeDoc>> = {
+  "Booking updates": { notice_version: "2026-10", show_on_consent_page: 0, for_children: 0 },
+  "Holiday offers and deals": { notice_version: "2026-10", show_on_consent_page: 1, for_children: 0 },
+};
+export const purposeDoc = (name: string): PurposeDoc => ({ ...find(purposes, name, "Purpose"), ...PURPOSE_DETAILS[name] });
+
+const CONSENTS: Record<string, Omit<ConsentEntry, "name">[]> = {
+  "Holiday offers and deals": [
+    { contact: "+91 98450 00012", contact_kind: "Phone", status: "Withdrawn", recorded_at: hours(-5), source: "WhatsApp", party_type: "Customer", party: "Rohit Menon", notice_version: "2026-10" },
+    { contact: "priya.nair@example.com", contact_kind: "Email", status: "Granted", recorded_at: hours(-26), source: "Web form", party_type: "Lead", party: "Priya Nair", notice_version: "2026-10" },
+    { contact: "+91 99000 00044", contact_kind: "Phone", status: "Granted", recorded_at: hours(-30), source: "Staff", recorded_by: "frontdesk@saffrontrails.example", party_type: "Customer", party: "Arjun Shah", notice_version: "2026-10" },
+    { contact: "farah.k@example.com", contact_kind: "Email", status: "Withdrawn", recorded_at: hours(-50), source: "Unsubscribe link", party_type: "Contact", party: "Farah Khan", notice_version: "2026-10" },
+    { contact: "+91 97300 00071", contact_kind: "Phone", status: "Granted", recorded_at: hours(-75), source: "SMS", party_type: "Customer", party: "Kavya Iyer", notice_version: "2026-10" },
+    { contact: "rohit.menon@example.com", contact_kind: "Email", status: "Granted", recorded_at: hours(-24 * 6), source: "Web form", party_type: "Customer", party: "Rohit Menon", notice_version: "2026-10" },
+    { contact: "dev.patel@example.com", contact_kind: "Email", status: "Granted", recorded_at: hours(-24 * 21), source: "Import", recorded_by: "owner@saffrontrails.example", notice_version: "2026-07" },
+  ],
+};
+export const consentsFor = (purpose: string): ConsentEntry[] => {
+  find(purposes, purpose, "Purpose");
+  return (CONSENTS[purpose] || []).map((c, i) => ({ name: `CONS-DEMO-${String(i + 1).padStart(4, "0")}`, ...c }));
+};

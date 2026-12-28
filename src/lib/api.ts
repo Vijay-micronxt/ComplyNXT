@@ -16,6 +16,8 @@ import type {
   Processor,
   ProcessorDoc,
   Purpose,
+  PurposeDoc,
+  ConsentEntry,
   RightsRequest,
   RightsRequestDoc,
 } from "./types";
@@ -66,8 +68,8 @@ const isDemo = () => getMode() === "demo";
 /** One full record, with its child tables, as the signed-in user may read it. */
 const getDoc = <T,>(doctype: string, name: string) => call<T>("frappe.client.get", { params: { doctype, name } });
 
-function list<T>(doctype: string, fields: string[], order_by = "modified desc", limit = 200): Promise<T[]> {
-  return call<T[]>("frappe.client.get_list", { params: { doctype, fields, order_by, limit_page_length: limit } });
+function list<T>(doctype: string, fields: string[], order_by = "modified desc", limit = 200, filters?: Record<string, unknown>): Promise<T[]> {
+  return call<T[]>("frappe.client.get_list", { params: { doctype, fields, order_by, limit_page_length: limit, ...(filters ? { filters } : {}) } });
 }
 
 export const api = {
@@ -115,6 +117,19 @@ export const api = {
       : list("DPDP Outside System", ["name", "system_type", "data_held", "reviewed_on", "active", "retention_period"], "name asc"),
   purposes: (): Promise<Purpose[]> =>
     isDemo() ? demo.later(demo.purposes) : list("DPDP Purpose", ["name", "consent_required", "channel", "enabled", "description"], "name asc"),
+  purpose: (name: string): Promise<PurposeDoc> =>
+    isDemo() ? demo.later(null).then(() => demo.purposeDoc(name)) : getDoc<PurposeDoc>("DPDP Purpose", name),
+  /** Every grant and withdrawal for a purpose, newest first. The latest entry per person counts. */
+  consents: (purpose: string): Promise<ConsentEntry[]> =>
+    isDemo()
+      ? demo.later(null).then(() => demo.consentsFor(purpose))
+      : list(
+          "DPDP Consent",
+          ["name", "contact", "contact_kind", "status", "recorded_at", "source", "recorded_by", "party_type", "party", "for_child", "notice_version"],
+          "recorded_at desc",
+          100,
+          { purpose },
+        ),
   runAudit: (): Promise<unknown> => (isDemo() ? demo.later({}, 400) : call("mxt_compliance.api.run_audit", { post: true })),
   auditStatus: (): Promise<{ status?: string; audit?: string; error?: string } | null> =>
     isDemo() ? demo.later({ status: "done" }, 1500) : call("mxt_compliance.api.audit_status"),

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { api } from "@/lib/api";
 import { useData } from "@/components/app/session";
 import { ErrorBox, Loading, PageHead } from "@/components/app/Shell";
@@ -22,8 +23,10 @@ export default function Consent() {
         rows={(data || []).map((p) => {
           const r = rates.get(p.name);
           return [
-            <span key="n" className="font-medium">
-              {p.name}
+            <span key="n">
+              <Link href={{ pathname: "/app/consent/view/", query: { name: p.name } }} className="font-medium text-brand-600 hover:underline">
+                {p.name}
+              </Link>
               {!p.enabled && <span className="ml-2 text-xs text-ink-500">(off)</span>}
             </span>,
             p.consent_required ? <Pill t="blue">Yes</Pill> : <Pill>No</Pill>,

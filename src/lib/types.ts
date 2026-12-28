@@ -195,3 +195,17 @@ export type OutsideSystemDoc = OutsideSystem & {
 };
 
 export type Purpose = { name: string; consent_required: number; channel?: string; enabled: number; description?: string };
+export type PurposeDoc = Purpose & { notice_version?: string; show_on_consent_page?: number; for_children?: number; modified?: string };
+export type ConsentEntry = {
+  name: string;
+  contact: string;
+  contact_kind?: string;
+  status: "Granted" | "Withdrawn";
+  recorded_at: string;
+  source?: string;
+  recorded_by?: string;
+  party_type?: string;
+  party?: string;
+  for_child?: number;
+  notice_version?: string;
+};

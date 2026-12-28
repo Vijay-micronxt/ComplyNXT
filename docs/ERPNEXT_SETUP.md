@@ -55,6 +55,6 @@ Overview. If you see "The site refused the sign-in", check that the redirect URI
 | `mxt_compliance.api.get_dashboard`, `get_guide` | Overview and guide |
 | `mxt_compliance.api.run_audit` (POST), `audit_status` | Run check-up button |
 | `frappe.client.get` (DPDP Audit) | Check-up results |
-| `frappe.client.get_list` (DPDP Rights Request, DPDP Incident, DPDP Processor, DPDP Outside System, DPDP Purpose) | List screens |
+| `frappe.client.get_list` (DPDP Rights Request, DPDP Incident, DPDP Processor, DPDP Outside System, DPDP Purpose, DPDP Consent) | List screens and consent history |
 
 All are read-only except `run_audit`, and all run with the logged-in user's permissions.
